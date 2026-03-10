@@ -1,0 +1,175 @@
+/* ANTIGRAVITY PERFORMANCE ARCHITECTURE */
+@import "tailwindcss";
+
+@theme {
+  --font-inter: var(--font-inter);
+  --font-outfit: var(--font-outfit);
+
+  --color-primary: hsl(221, 83%, 53%);
+  --color-primary-foreground: hsl(210, 40%, 98%);
+
+  --color-background: hsl(0, 0%, 100%);
+  --color-foreground: hsl(222, 47%, 11%);
+
+  --color-muted: hsl(210, 40%, 96.1%);
+  --color-muted-foreground: hsl(215.4, 16.3%, 46.9%);
+
+  --color-accent: hsl(210, 40%, 96.1%);
+  --color-accent-foreground: hsl(222, 47%, 11%);
+
+  --color-border: hsl(214.3, 31.8%, 91.4%);
+
+  --shadow-premium: 0 20px 40px rgba(37, 99, 235, 0.4);
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%;
+  --border: 214.3 31.8% 91.4%;
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Premium Effects */
+.glass {
+  background: hsla(0, 0%, 100%, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid hsla(0, 0%, 100%, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(200, 95%, 55%), hsl(280, 80%, 60%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  background-size: 200% auto;
+  animation: shine 8s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.section-padding {
+  padding: clamp(6rem, 15vh, 12rem) clamp(1rem, 5vw, 4rem);
+}
+
+.card-hover {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.12);
+  border-color: hsla(var(--primary) / 0.2);
+}
+
+/* Base Component Classes */
+.btn-primary {
+  @apply relative overflow-hidden bg-blue-600 text-white px-10 py-5 rounded-[2rem] font-black tracking-tight transition-all duration-500 hover:bg-blue-700 hover:shadow-premium hover:scale-105 active:scale-95 flex items-center justify-center gap-3;
+}
+
+.btn-primary::after {
+  content: '';
+  @apply absolute inset-0 bg-white/20 -translate-x-full -skew-x-12 transition-transform duration-700;
+}
+
+.btn-primary:hover::after {
+  @apply translate-x-full;
+}
+
+.btn-secondary {
+  @apply bg-white text-blue-600 border-2 border-blue-100 px-10 py-5 rounded-[2rem] font-black tracking-tight transition-all duration-500 hover:bg-blue-50 hover:border-blue-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 shadow-xl shadow-blue-500/5;
+}
+
+/* Background Noise Texture */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Animation Utilities */
+@layer utilities {
+  .mask-radial {
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+  }
+
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
